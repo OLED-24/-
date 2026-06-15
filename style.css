@@ -1,0 +1,738 @@
+/* =========================================================
+   ทักคำ ดาร์บี้! — Theme: Anime Sports Derby
+   Palette: cream track / sakura pink / sky blue / winner's gold
+   ========================================================= */
+
+:root {
+  --cream: #FFF8EE;
+  --cream-deep: #FFE9CF;
+  --pink: #FF6FA0;
+  --pink-deep: #E8487E;
+  --sky: #4FC3E8;
+  --sky-deep: #2BA0CC;
+  --gold: #FFC93C;
+  --gold-deep: #F2A900;
+  --navy: #2B2A4A;
+  --navy-soft: #6E6B91;
+  --green: #4CD37D;
+  --green-deep: #2EAE63;
+  --red: #FF5C5C;
+  --red-deep: #E14444;
+  --white: #FFFFFF;
+
+  --font-display: "Kanit", sans-serif;
+  --font-body: "Mitr", sans-serif;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 24px rgba(43, 42, 74, 0.08);
+  --shadow-btn: 0 6px 18px rgba(232, 72, 126, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 111, 160, 0.12), transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(79, 195, 232, 0.14), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(255, 201, 60, 0.10), transparent 50%);
+  color: var(--navy);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.app {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 20px 18px 40px;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------
+   Screens
+   --------------------------------------------------------- */
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: screen-in 0.35s ease both;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------------
+   Hero / Home
+   --------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 18px 0 8px;
+  overflow: hidden;
+}
+
+/* Starting gate decoration */
+.gate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gate-bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--navy) 0%, #46436e 100%);
+  border-left: 2px solid rgba(255, 255, 255, 0.08);
+  animation: gate-open 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation-delay: 0.05s;
+  opacity: 0.9;
+}
+.gate-bar:nth-child(1) { animation-delay: 0.00s; }
+.gate-bar:nth-child(2) { animation-delay: 0.07s; }
+.gate-bar:nth-child(3) { animation-delay: 0.14s; }
+.gate-bar:nth-child(4) { animation-delay: 0.21s; }
+.gate-bar:nth-child(5) { animation-delay: 0.28s; }
+
+@keyframes gate-open {
+  0%   { transform: translateY(0%); opacity: 0.9; }
+  100% { transform: translateY(-105%); opacity: 0; }
+}
+
+.hero-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 12px rgba(255, 201, 60, 0.4);
+  animation: pop-in 0.5s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  margin: 14px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title .line {
+  display: block;
+}
+
+.hero-title .line-1 {
+  font-size: clamp(34px, 11vw, 48px);
+  color: var(--navy);
+  animation: pop-in 0.5s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-title .line-2 {
+  font-size: clamp(46px, 15vw, 68px);
+  background: linear-gradient(95deg, var(--pink-deep), var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: rotate(-3deg) translateY(2px);
+  animation: pop-in 0.55s 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: var(--navy-soft);
+  margin: 0;
+  animation: pop-in 0.5s 0.85s ease both;
+}
+
+/* ---------------------------------------------------------
+   Panels
+   --------------------------------------------------------- */
+
+.panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--navy);
+}
+
+.panel-title .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sky);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.panel-hint {
+  font-size: 12.5px;
+  color: var(--navy-soft);
+  margin: 4px 0 14px;
+}
+
+/* ---------------------------------------------------------
+   Category chips
+   --------------------------------------------------------- */
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.category-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 2px solid var(--cream-deep);
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--navy);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  text-align: left;
+}
+
+.category-chip .chip-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.category-chip.is-active {
+  background: linear-gradient(120deg, var(--pink), var(--pink-deep));
+  border-color: var(--pink-deep);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(232, 72, 126, 0.3);
+}
+
+.category-chip:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------------------------
+   Timer chips
+   --------------------------------------------------------- */
+
+.timer-grid {
+  display: flex;
+  gap: 8px;
+}
+
+.timer-chip {
+  flex: 1;
+  padding: 10px 0;
+  text-align: center;
+  border: 2px solid var(--cream-deep);
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--navy);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.timer-chip.is-active {
+  background: linear-gradient(120deg, var(--sky), var(--sky-deep));
+  border-color: var(--sky-deep);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(43, 160, 204, 0.3);
+}
+
+.timer-chip:active {
+  transform: scale(0.96);
+}
+
+/* ---------------------------------------------------------
+   Buttons (CTA)
+   --------------------------------------------------------- */
+
+.cta-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(120deg, var(--pink), var(--pink-deep));
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.cta-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 10px rgba(232, 72, 126, 0.3);
+}
+
+.cta-btn.secondary-btn {
+  background: linear-gradient(120deg, var(--sky), var(--sky-deep));
+  box-shadow: 0 6px 18px rgba(43, 160, 204, 0.35);
+}
+
+.error-msg {
+  display: none;
+  text-align: center;
+  color: var(--red-deep);
+  font-size: 13px;
+  margin: 10px 0 0;
+  font-weight: 500;
+}
+
+.error-msg.show {
+  display: block;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* ---------------------------------------------------------
+   Game screen — topbar & track
+   --------------------------------------------------------- */
+
+.game-topbar {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.topbar-item {
+  flex: 1;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.topbar-label {
+  font-size: 12px;
+  color: var(--navy-soft);
+  font-weight: 500;
+}
+
+.topbar-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.timer-item.low-time .topbar-value {
+  color: var(--red-deep);
+  animation: pulse-low 0.6s infinite;
+}
+
+@keyframes pulse-low {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.track-bar-track {
+  position: relative;
+  margin-top: 12px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-deep);
+  overflow: hidden;
+}
+
+.track-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--green), var(--sky));
+  border-radius: var(--radius-pill);
+  transition: width 1s linear, background 0.4s ease;
+  transform-origin: left;
+}
+
+.track-bar-track .track-bar-fill.low-time {
+  background: linear-gradient(90deg, var(--gold), var(--red));
+}
+
+.track-bar-flag {
+  position: absolute;
+  right: -2px;
+  top: -7px;
+  font-size: 16px;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15));
+}
+
+/* ---------------------------------------------------------
+   Bib card (word display)
+   --------------------------------------------------------- */
+
+.bib-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 24px;
+  perspective: 800px;
+}
+
+.bib {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  background: var(--white);
+  border: 5px solid var(--pink);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.bib.bib-anim-in {
+  animation: bib-in 0.4s ease both;
+}
+
+.bib.bib-exit-correct {
+  animation: bib-out-right 0.28s ease both;
+}
+
+.bib.bib-exit-skip {
+  animation: bib-out-left 0.28s ease both;
+}
+
+@keyframes bib-in {
+  from { opacity: 0; transform: translateX(0) scale(0.92) rotate(0deg); }
+  to   { opacity: 1; transform: translateX(0) scale(1) rotate(0deg); }
+}
+
+@keyframes bib-out-right {
+  to { opacity: 0; transform: translateX(60px) rotate(6deg) scale(0.9); }
+}
+
+@keyframes bib-out-left {
+  to { opacity: 0; transform: translateX(-60px) rotate(-6deg) scale(0.9); }
+}
+
+.bib-flag-stripe {
+  position: absolute;
+  top: -28px;
+  left: -28px;
+  width: 90px;
+  height: 90px;
+  transform: rotate(-45deg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--navy) 0 10px,
+      var(--white) 10px 20px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--navy) 0 10px,
+      var(--white) 10px 20px
+    );
+  background-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+.bib-eyebrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+
+.bib-word {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 10vw, 44px);
+  color: var(--navy);
+  margin: 0;
+  word-break: break-word;
+  line-height: 1.25;
+}
+
+.bib-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--navy-soft);
+}
+
+/* ---------------------------------------------------------
+   Action buttons
+   --------------------------------------------------------- */
+
+.action-row {
+  display: flex;
+  gap: 12px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 0;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--white);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.skip-btn {
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+  box-shadow: 0 8px 20px rgba(225, 68, 68, 0.3);
+}
+
+.correct-btn {
+  background: linear-gradient(135deg, var(--green), var(--green-deep));
+  box-shadow: 0 8px 20px rgba(46, 174, 99, 0.3);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+/* ---------------------------------------------------------
+   Result screen
+   --------------------------------------------------------- */
+
+.result-hero {
+  text-align: center;
+  padding: 16px 0 4px;
+}
+
+.result-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.5px;
+}
+
+.result-medal {
+  width: 180px;
+  height: 180px;
+  margin: 22px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6da, var(--gold) 70%, var(--gold-deep) 100%);
+  border: 6px solid var(--white);
+  box-shadow: 0 10px 28px rgba(242, 169, 0, 0.35), 0 0 0 6px var(--cream-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: medal-pop 0.6s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes medal-pop {
+  0%   { opacity: 0; transform: scale(0.4) rotate(-15deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.result-score {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.result-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 4px;
+}
+
+.result-list-panel {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.result-list li.correct {
+  background: rgba(76, 211, 125, 0.14);
+  color: var(--green-deep);
+}
+
+.result-list li.skipped {
+  background: rgba(255, 92, 92, 0.10);
+  color: var(--red-deep);
+}
+
+.result-list .res-icon {
+  font-size: 16px;
+}
+
+.result-list .res-word {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.result-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-actions .cta-btn {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------
+   Ribbon / confetti layer (result celebration)
+   --------------------------------------------------------- */
+
+.ribbon-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.ribbon-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 18px;
+  opacity: 0.9;
+  border-radius: 2px;
+  animation: ribbon-fall linear forwards;
+}
+
+@keyframes ribbon-fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------
+   Small screens
+   --------------------------------------------------------- */
+
+@media (max-width: 360px) {
+  .chip-grid {
+    grid-template-columns: 1fr;
+  }
+}

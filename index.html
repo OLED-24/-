@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ทักคำ ดาร์บี้! | เกมใบ้คำฉบับสายแข่ง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ribbon-layer" id="ribbon-layer" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- ===================== HOME SCREEN ===================== -->
+    <section id="home-screen" class="screen active">
+      <header class="hero">
+        <div class="gate" aria-hidden="true">
+          <span class="gate-bar"></span>
+          <span class="gate-bar"></span>
+          <span class="gate-bar"></span>
+          <span class="gate-bar"></span>
+          <span class="gate-bar"></span>
+        </div>
+        <div class="hero-badge">🐎 เกมใบ้คำ ฉบับสายแข่ง</div>
+        <h1 class="hero-title">
+          <span class="line line-1">ทักคำ</span>
+          <span class="line line-2">ดาร์บี้!</span>
+        </h1>
+        <p class="hero-sub">ใบ้ปัง เดาไว ลุ้นเข้าวินกันเลย!</p>
+      </header>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="num">เลนที่ 1</span> เลือกหมวดคำใบ้</h2>
+        <p class="panel-hint">เลือกได้หลายหมวด อย่างน้อย 1 หมวด</p>
+        <div class="chip-grid" id="category-grid"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="num">เลนที่ 2</span> ตั้งเวลาแข่ง</h2>
+        <div class="timer-grid" id="timer-grid">
+          <button class="timer-chip" data-time="30">30 วิ</button>
+          <button class="timer-chip" data-time="45">45 วิ</button>
+          <button class="timer-chip is-active" data-time="60">60 วิ</button>
+          <button class="timer-chip" data-time="90">90 วิ</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="cta-btn">
+        <span>ออกสตาร์ท!</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="error-msg" id="error-msg">เลือกหมวดคำใบ้อย่างน้อย 1 หมวดก่อนนะ</p>
+    </section>
+
+    <!-- ===================== GAME SCREEN ===================== -->
+    <section id="game-screen" class="screen">
+      <div class="game-topbar">
+        <div class="topbar-item">
+          <span class="topbar-label">คะแนน</span>
+          <span class="topbar-value" id="score-display">0</span>
+        </div>
+        <div class="topbar-item timer-item" id="timer-item">
+          <span class="topbar-label">เวลา</span>
+          <span class="topbar-value" id="time-display">60</span>
+        </div>
+      </div>
+      <div class="track-bar-track">
+        <div class="track-bar-fill" id="time-bar-fill"></div>
+        <div class="track-bar-flag">🏁</div>
+      </div>
+
+      <div class="bib-wrap">
+        <div class="bib" id="bib-card">
+          <div class="bib-flag-stripe"></div>
+          <span class="bib-eyebrow" id="category-label">หมวด</span>
+          <h2 class="bib-word" id="word-display">คำใบ้</h2>
+          <span class="bib-foot">ใบ้ให้เพื่อนเดา!</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="skip-btn" class="action-btn skip-btn" aria-label="ข้าม">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <span>ข้าม</span>
+        </button>
+        <button id="correct-btn" class="action-btn correct-btn" aria-label="ถูก">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>ถูก!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== RESULT SCREEN ===================== -->
+    <section id="result-screen" class="screen">
+      <div class="result-hero">
+        <span class="result-eyebrow" id="result-eyebrow">เข้าเส้นชัย!</span>
+        <div class="result-medal">
+          <div class="result-score" id="result-score">0</div>
+          <span class="result-label">คำที่ตอบถูก</span>
+        </div>
+      </div>
+
+      <div class="panel result-list-panel">
+        <h2 class="panel-title"><span class="num">📋</span> สรุปผลการแข่ง</h2>
+        <ul class="result-list" id="result-list"></ul>
+      </div>
+
+      <div class="result-actions">
+        <button id="replay-btn" class="cta-btn secondary-btn">แข่งรอบใหม่ (ชุดเดิม)</button>
+        <button id="home-btn" class="cta-btn">กลับสู่ประตูสตาร์ท</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
